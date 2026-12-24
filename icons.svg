@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="album" viewBox="0 0 24 24"><rect x="5.5" y="3" width="15.5" height="18" rx="2.3"/><path d="m2 18 .1-1.1L3 5M6 16h15M6 14l5-5 4 4 2-2 3 3"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M7 13V5a1.5 1.5 0 013 0v6-8a1.5 1.5 0 013 0v8-7a1.5 1.5 0 013 0v8-5a1.5 1.5 0 013 0v8c0 8-9 9-12 4l-4-6c-1-2 1-3 2.2-2Z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM18 1Q18 6 14 6Q18 6 18 10Q18 6 22 6Q18 6 18 1Z"/></symbol>
+<symbol id="cake" viewBox="0 0 24 24"><path d="M3 20v-8a2 2 0 012-2h14a2 2 0 012 2v8M1.5 20.5h21M7 10V7m10 3V7m-5 3V6M7 4V3m5 0V1m5 3V3M3 14q3 4 6 0 3 4 6 0 3 4 6 0"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l2-3h8l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2ZM18.5 9h1"/><circle cx="12" cy="13" r="4.3"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M8.6 17.4V5.2l11.5-2.3v12.2M8.6 9l11.5-2.4"/><ellipse cx="5.7" cy="17.6" rx="2.96" ry="2.61"/><ellipse cx="17.2" cy="15.4" rx="2.96" ry="2.61"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2.5 14 2 8.8 1.6 2 9 1 12 6c3-5 10.4-4 10 2.8-.5 5.2-8 10.2-10 12.2Z"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M14.8 4 7 12l7.8 8"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 002 2h14a2 2 0 002-2v-3"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 116 0c0 2-3 2.2-3 4v.6M12 17h.05" stroke-width="2"/></symbol>
+<symbol id="wish" viewBox="0 0 24 24"><path d="M8 21V10h8v11M5 21h14M8 15l8-3M8 20l8-3M12 10V7M12 7c-2 0-4-2-1.7-4L12 1l1.7 2C16 5 14 7 12 7Z"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M12 7v14M12 7c-1-5-6-7-7-3-1 3 4 3 7 3 1-5 6-7 7-3 1 3-4 3-7 3Z"/><rect x="2" y="7" width="20" height="5" rx="1.1"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3a2.8 2.8 0 0 1 4 4L8 20Z M15 5l4 4M4 16l4 4"/></symbol>
+</svg>

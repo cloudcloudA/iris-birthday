@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: ; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#76cff5">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="description" content="1 月 10 日，一起点亮悠悠的生日星空。打开蛋糕，给 Iris 写一张拍立得。">
+<title>Happy Birthday, Iris! · 1 月 10 日</title>
+<link rel="icon" type="image/png" sizes="16x16" href="./peppa-crown-16.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="./peppa-crown-48.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="./peppa-crown-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="./peppa-crown-180.png?v=2">
+
+
+
+<link rel="stylesheet" href="./app-7NWM7N4U.css">
+<link rel="modulepreload" href="./parts-MLAQRNJG.js"></head>
+<body>
+<div id="opening" role="status"><img src="./stationery.svg" alt=""><strong>正在点亮生日蜡烛…</strong><a href="./">加载太久？重新打开</a></div>
+<main id="scene" aria-label="悠悠的生日星空">
+ <canvas id="stars" aria-hidden="true"></canvas>
+ <canvas id="day" aria-hidden="true"></canvas>
+ <canvas id="cake" aria-label="草莓、蓝莓和树莓装饰的双层生日蛋糕"></canvas>
+ <button id="helloUU" aria-label="和小星星打个招呼"></button>
+ <span id="voiceUU" class="uuResponse" role="status" hidden></span>
+ <button id="snapLink" class="uuResponse" hidden>一起合影</button>
+ <div id="fallback" hidden><img src="./stationery.svg" alt="莓果生日蛋糕"></div>
+ <div id="prints" aria-label="漂浮的拍立得"></div>
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <button id="pig" data-courier="peppa" aria-label="佩奇送信，拆开生日信" title="给悠悠的一封信"><i></i><img src="./peppa-post.png" alt=""><span>有你的信</span></button>
+ <button id="balloon" aria-label="点破气球，放出彩纸"><svg viewBox="0 0 145 210"><path d="M68 185Q2 172 37 113M68 185Q97 156 71 88M68 185Q100 179 111 129" stroke="#83709a" fill="none" stroke-width="2"/><path d="m70 80-5 10h11Z" fill="#ed776a"/><ellipse cx="70" cy="47" rx="34" ry="42" stroke="#e75e61" fill="#ff8183"/><path d="M40 112l-8 11 13-1Z" fill="#e9a33e"/><ellipse cx="33" cy="84" rx="30" ry="36" transform="rotate(-18 33 84)" stroke="#f0ac3f" fill="#ffd44e"/><path d="m111 122-6 10 12 1Z" fill="#8556cd"/><ellipse cx="108" cy="89" rx="32" ry="39" transform="rotate(13 107 89)" stroke="#996ace" fill="#bf96f1"/><path d="M50 34Q52 23 62 19M14 78q0-9 7-16M93 76q4-10 12-12" stroke="#fff8e7" stroke-width="6" fill="none"/><path d="M67 184q-19-20-22-7c-2 10 7 11 22 7 13 6 23 3 21-6q-1-9-21 6m0 0-10 16m11-14 7 15" fill="#fb6791" stroke="#d55276" stroke-width="3"/></svg></button>
+</main>
+<header>
+ <div id="birthdayBadge"><div class="date" aria-label="1 月 10 日"><span>JAN</span><strong>10</strong></div>
+ <button id="inviteChip" aria-haspopup="dialog"><svg><use href="./icons.svg#mail"/></svg><span>我的回信</span></button>
+ </div>
+ <nav aria-label="相册和手势">
+  <button id="music" class="circle" title="播放配乐" aria-label="播放配乐" aria-pressed="false"><svg><use href="./icons.svg#music"/></svg></button>
+  <audio id="song" src="./stardust.mp3" preload="none" loop></audio>
+  <button id="album"><svg><use href="./icons.svg#album"/></svg>相册 <span id="total"></span></button>
+  <button id="endPractice" hidden>结束练习</button>
+  <button id="camera" aria-pressed="false"><svg><use href="./icons.svg#hand"/></svg><span>开启手势</span></button>
+ </nav>
+</header>
+<section id="title"><h1 aria-label="Happy Birthday, Iris!">Happy Birthday, Iris!</h1>
+ <p><b>★</b>悠悠，生日快乐！<b>★</b></p>
+</section>
+<section id="watch" hidden><video id="camView" muted playsinline></video><span id="tracking"></span><button id="shrink" aria-label="收起相机预览" title="收起相机预览">−</button></section>
+<div id="note" role="status" hidden></div>
+<div id="cursor" hidden><div></div></div>
+
+<section id="wishLine" role="status" hidden></section>
+<nav id="spreadPages" aria-label="星空翻页" hidden><button id="pagePrev" class="circle" aria-label="上一组照片"><svg><use href="./icons.svg#back"/></svg></button><span></span><button id="pageNext" class="circle" aria-label="下一组照片"><svg class="right"><use href="./icons.svg#back"/></svg></button></nav>
+<footer>
+ <p id="hint">拖动蛋糕转一转 · 点开拍立得</p>
+ <nav aria-label="生日派对">
+  <button id="scatter" aria-pressed="false"><svg><use href="./icons.svg#star"/></svg><span>散成星空</span></button>
+  <button class="primary" id="add"><svg><use href="./icons.svg#camera"/></svg>给UU写拍立得</button>
+  <button id="wish"><svg><use href="./icons.svg#wish"/></svg>许个愿</button>
+ </nav>
+</footer>
+<button id="cinema" aria-label="自动放映" disabled class="quiet"><svg><use href="./icons.svg#play"/></svg>自动放映</button>
+<button id="help" class="quiet" aria-label="玩法与手势设置"><svg><use href="./icons.svg#question"/></svg><span>玩法</span></button>
+<dialog id="guide" class="panel" aria-labelledby="guideTitle"><button class="close" aria-label="关闭">×</button>
+ <h2 id="guideTitle">来玩一会儿</h2>
+ <p class="introUU">点一下蛋糕上的小星星，和它打招呼。想留张纪念照，点「相册」里的「照相馆」。<br><a class="compareLink" href="./together.html" target="_blank" rel="noopener">莓果蛋糕特写 ↗</a></p>
+ <div class="miniPost"><img id="postThumb" src="./peppa-post.png" alt=""><div><strong>谁来送生日信？</strong><small>换成喜欢的模型或图片</small></div><button id="messengerOpen">更换送信人</button></div>
+ <p>点左下角的送信人拆信，戳气球撒彩纸，拖动蛋糕转一转。点火苗吹蜡烛，还能抽一张生日签。散开蛋糕后，去月亮上找小星星。</p>
+ <h3>亲手翻开星空　<a class="compareLink" href="./hands.html" target="_blank" rel="noopener">手势复测单 ↗</a></h3>
+ <dl>
+  <dt>缓慢移手</dt><dd>伸出食指、中指和无名指，等预览显示「移动手掌」。左右转动、上下看角度，手靠近时蛋糕放大。</dd>
+  <dt>张开手掌</dt><dd>在蛋糕前张掌散开。读完照片，张掌停稳 0.8 秒放回。</dd>
+  <dt>伸出食指</dt><dd>对准照片，等光圈转满就打开。默认停留 0.5 秒，可在下方调整。</dd>
+  <dt>握紧拳头</dt><dd>在星空中握稳半秒，蛋糕复原。刚收起食指时握约一秒。</dd>
+  <dt>左右挥掌</dt><dd>左挥下一张，右挥上一张。翻完先收手再张掌，才会放回。星空里超过 8 张可换组。</dd>
+  <dt>双手比耶</dt><dd>回到蛋糕前，双手分开，同时比耶约 0.7 秒许愿。</dd>
+  <dt>竖起拇指</dt><dd>点亮烟花，读照片时切换喜欢。</dd>
+ </dl>
+ <div class="formline"><label for="delay">食指停留</label><select id="delay"><option value="350">灵敏 · 0.35 秒</option><option value="500" selected>标准 · 0.5 秒</option><option value="800">稳一点 · 0.8 秒</option></select></div>
+ <div class="formline"><label for="reach">指尖移动范围</label><select id="reach"><option value="0.86">精细</option><option value="1" selected>标准</option><option value="1.18">轻松够到边缘</option></select></div>
+ <div class="formline"><label for="motion">减弱动态效果</label><input type="checkbox" id="motion"></div>
+ <div class="row choice"><button id="practice">用鼠标练习</button><button id="enable" class="primary">开启手势</button></div>
+ <small>相机只在本机识别，不录制，不用麦克风。创作、整理相册和离开页面时会关闭相机。</small>
+</dialog>
+<dialog id="courier" class="panel" aria-labelledby="postTitle">
+ <button class="close" aria-label="关闭送信人设置">×</button>
+ <h2 id="postTitle">小小送信人</h2>
+ <p>选一位朋友给悠悠送信。生日签和纪念照里，也会有它的身影。</p>
+ <div id="postStage"><img src="./peppa-post.png" id="postDefault" alt="佩奇送信"><button id="postGreet">打个招呼</button></div>
+ <div class="postDemos"><div id="postInfo" role="status"></div><button id="starDemo">★ 试试小星星</button></div>
+ <div class="formline" id="postAngle" hidden><label for="turnPost">调整朝向</label><input id="turnPost" type="range" min="-180" max="180" step="1" value="0"><output id="postDegrees" for="turnPost">0°</output></div>
+ <div class="formline" id="postMoves" hidden><label for="chooseMove">模型动作</label><select id="chooseMove"></select></div>
+ <input type="file" id="postFiles" hidden accept=".glb,.gltf,.bin,.png,.jpg,.jpeg,.webp" multiple>
+ <div class="row choice"><button id="pickPost">选模型或图片</button><button class="primary" id="savePost" disabled>就请它送信</button></div>
+ <small>推荐单个 GLB。用 glTF 时，请同时选中 .bin 和贴图。也支持 PNG、JPG、WebP，合计不超过 40 MB。</small>
+ <div class="subtle"><small>仅在此浏览器记住你的选择。</small><button id="resetPost" hidden>换回佩奇</button></div>
+</dialog>
+<dialog id="gallery" class="panel" aria-labelledby="galleryTitle">
+ <button class="close" aria-label="关闭相册">×</button>
+ <div class="albumTitle"><h2 id="galleryTitle">悠悠的相册</h2>
+  <button id="studioOpen" disabled><svg><use href="./icons.svg#camera"/></svg>照相馆</button></div>
+ <p id="summary"></p>
+ <div class="albumNav">
+  <nav class="filters" aria-label="相册筛选"><button data-filter="all" class="on">全部</button><button data-filter="video">视频</button><button data-filter="love">喜欢</button><button data-filter="archived">收起的</button></nav>
+  <button id="showAll"><svg><use href="./icons.svg#play"/></svg>放映</button>
+ </div>
+ <div id="grid"></div>
+ <div class="albumBottom">
+  <nav><button id="collect"><svg><use href="./icons.svg#mail"/></svg>我的回信</button><button hidden id="personalize"><svg><use href="./icons.svg#edit"/></svg>藏封信</button></nav>
+  <label for="samples"><input type="checkbox" id="samples" checked>显示示例</label>
+ </div>
+</dialog>
+<dialog id="studio" class="panel" aria-labelledby="studioTitle">
+ <button class="close" aria-label="离开照相馆">×</button>
+ <div class="studioHeading"><h2 id="studioTitle">悠悠照相馆</h2>
+ <div class="filters" aria-label="纪念照尺寸"><button id="widePrint" class="on" aria-pressed="true">横版</button><button id="tallPrint" aria-pressed="false">竖版</button></div></div>
+ <div id="pictureTable">
+  <div id="printFrame"><canvas id="keepsake" width="1" height="1" aria-label="生日纪念照预览"></canvas><div id="pins"></div></div>
+  <div id="photoTools">
+   <p id="studioTip" role="status">纪念照准备中…</p>
+   <div id="proofs" aria-label="选择拍立得"></div>
+   <div class="studioNote"><label for="printLine">写在纪念照上</label><button id="shuffle">换一组</button></div>
+   <input id="printLine" type="text" maxlength="26" autocomplete="off" placeholder="留一句生日祝福">
+   <div class="printActions"><button id="place">摆到蛋糕旁</button><button class="primary" id="printSave"><svg><use href="./icons.svg#down"/></svg>保存纪念照</button></div>
+   <small id="printInfo">视频显示为封面。只保存在本机。</small>
+  </div>
+ </div>
+</dialog>
+<dialog id="letterEdit" class="panel" aria-labelledby="letterTitle"><button class="close" aria-label="关闭">×</button>
+ <h2 id="letterTitle">藏一封生日信</h2><p>悠悠点一下左下角的送信人，就能拆开它。</p>
+ <label for="letterBody">写给悠悠</label><textarea rows="5" id="letterBody" maxlength="220" placeholder="写下想悄悄对悠悠说的话"></textarea>
+ <label for="signature">落款</label><input id="signature" type="text" maxlength="22" placeholder="你的名字">
+ <div class="row choice"><button id="previewLetter">预览</button><button class="primary" id="keepLetter">交给佩奇</button></div><small id="letterState"></small>
+</dialog>
+<dialog id="surprise" aria-label="佩奇的生日礼物">
+ <div class="paperGift"><button class="close" aria-label="收好礼物">×</button><img id="pigStamp" class="custom" src="./peppa-post.png" alt="">
+ <span id="giftDate">JAN 10</span><h2 id="giftTitle"></h2><div id="giftText"></div><p id="giftSign"></p><small id="giftCount"></small>
+ </div>
+ <nav><button id="giftSave"><svg><use href="./icons.svg#down"/></svg>保存图片</button><button id="giftAction" class="primary">看相册</button></nav>
+</dialog>
+<dialog id="reader" aria-label="拍立得相册">
+ <div class="readerbar"><span id="index"></span><button id="readerStop" hidden>关闭手势</button><button id="love" class="circle" aria-label="喜欢这张" aria-pressed="false"><svg><use href="./icons.svg#heart"/></svg></button><button class="close" aria-label="关掉这张拍立得">×</button></div>
+ <div id="readerGesture" hidden></div>
+ <div id="cardFace"><img id="large" alt="拍立得与祝福" draggable="false">
+  <div id="movie" hidden><video id="clip" playsinline preload="metadata"></video>
+   <img id="doodles" alt="" hidden><button id="play" aria-label="播放视频"><span></span><b id="soundPrompt"></b></button>
+   <div id="player"><button id="pause">播放</button><input type="range" min="0" max="1" step=".01" value="0" aria-label="视频进度" id="seek"><span id="time"></span><button id="mute">静音</button></div>
+  </div>
+ </div>
+ <div id="slideProgress" hidden><i></i></div>
+ <div id="from"></div>
+ <div id="paging"><button id="prev" class="circle" aria-label="上一张"><svg><use href="./icons.svg#back"/></svg></button>
+ <button id="slide">放映</button><button id="download"><svg><use href="./icons.svg#down"/></svg>保存</button><button id="more" aria-label="整理这张拍立得">···</button>
+ <button id="next" class="circle" aria-label="下一张"><svg class="right"><use href="./icons.svg#back"/></svg></button></div>
+ <section id="actions" hidden>
+  <button id="save">存封面</button><button id="saveVideo" hidden>存原视频</button><button id="saveCard">存祝福包</button><button id="archive">收起</button>
+ </section><small id="readTip"></small>
+</dialog>
+<dialog id="edit" class="panel" aria-label="给UU写拍立得"><button class="close" aria-label="退出编辑">×</button>
+<h2>给UU写拍立得</h2><p id="editorTip">选照片或视频，给悠悠留句话。</p>
+<div id="work">
+<div id="paper"><canvas id="sheet" width="1080" height="1320"></canvas><canvas id="ink" width="1080" height="1320"></canvas>
+<button class="pick" id="pick">＋ 选照片或视频</button><span id="placeholder">在这里手写祝福 ♡</span></div>
+<div id="tools"><div class="row select"><button id="change">选照片或视频</button><button id="useCake">用小蛋糕</button></div>
+<div class="row modes"><button data-mode="type">打字</button><button data-mode="write">手写</button><button data-mode="draw">涂鸦</button><button data-mode="move">取景</button></div>
+<div id="typed" hidden><textarea rows="3" id="message" maxlength="72" aria-label="给悠悠的祝福" placeholder="悠悠，生日快乐！"></textarea><small id="counter"></small></div>
+<div id="zoomrow" class="row" hidden><label for="zoom">缩放</label><input type="range" id="zoom" min="1" max="3" step=".01" value="1"></div>
+<div class="row" id="colors"><button aria-label="墨蓝" data-ink="#202333" class="on"></button><button aria-label="莓红" data-ink="#bf3e5e"></button><button aria-label="海蓝" data-ink="#2662a9"></button><button aria-label="白色" data-ink="#ffffff"></button><button id="undo">撤销</button><button id="redo">重做</button></div>
+<div id="handtools" class="row"><button id="big">放大手写</button><button id="scan">导入手写图片</button></div>
+<div id="nameRow" class="row"><label for="author">署名</label><input type="text" id="author" maxlength="18" autocomplete="off" placeholder="你的名字（选填）"></div>
+<small id="local">只在本页制作，不会上传。</small>
+<button id="commit" class="primary" disabled>做好拍立得</button></div></div>
+<input type="file" hidden id="photoFile" accept="image/*,video/*,.mp4,.mov,.webm"><input type="file" hidden id="writingFile" accept="image/*"></dialog>
+
+<dialog id="trialLetters" class="panel roomPanel" aria-labelledby="trialTitle">
+ <button class="close" aria-label="关闭我的回信">×</button>
+ <h2 id="trialTitle">我的回信</h2>
+ <p class="lead" id="emptyTrial">给悠悠写一句生日快乐，或挑一段喜欢的小视频吧。</p>
+ <div id="entries"></div>
+ <p>试用版里，只有你能看到自己做的拍立得。刷新或关掉网页前，请先保存。回信不会自动寄出。</p>
+ <button class="primary" id="writeTrial">给UU写拍立得</button>
+</dialog>
+<dialog id="outbox" class="panel roomPanel" aria-labelledby="sendTitle">
+ <button class="close" aria-label="收好回信">×</button>
+ <h2 id="sendTitle">回信做好啦</h2>
+ <img alt="本次制作的拍立得，长按可保存" id="mailCover">
+ <p class="lead">只在这次打开时可见，尚未寄给家人。</p>
+ <p id="sendDetails"></p>
+ <div class="row"><button id="savePrint">保存图片</button><button id="savePack">保存回信包</button></div>
+ <button class="primary" id="receiptOk">回到蛋糕旁</button>
+</dialog>
+
+<script type="module" src="./app-6L7T4D3Q.js"></script></body></html>
