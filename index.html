@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: ; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: https://iris-sky-post.netlify.app; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#76cff5">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="description" content="1 月 10 日，一起点亮悠悠的生日星空。打开蛋糕，给 Iris 写一张拍立得。">
 <title>Happy Birthday, Iris! · 1 月 10 日</title>
@@ -13,11 +13,11 @@
 
 
 
-<link rel="stylesheet" href="./app-7NWM7N4U.css">
+<link rel="stylesheet" href="./app-BLHIQUYT.css">
 <link rel="modulepreload" href="./parts-MLAQRNJG.js"></head>
 <body>
 <div id="opening" role="status"><img src="./stationery.svg" alt=""><strong>正在点亮生日蜡烛…</strong><a href="./">加载太久？重新打开</a></div>
-<main id="scene" aria-label="悠悠的生日星空">
+<main data-version="iris-post-09" id="scene" aria-label="悠悠的生日星空">
  <canvas id="stars" aria-hidden="true"></canvas>
  <canvas id="day" aria-hidden="true"></canvas>
  <canvas id="cake" aria-label="草莓、蓝莓和树莓装饰的双层生日蛋糕"></canvas>
@@ -32,7 +32,7 @@
 </main>
 <header>
  <div id="birthdayBadge"><div class="date" aria-label="1 月 10 日"><span>JAN</span><strong>10</strong></div>
- <button id="inviteChip" aria-haspopup="dialog"><svg><use href="./icons.svg#mail"/></svg><span>我的回信</span></button>
+ <button id="inviteChip" aria-haspopup="dialog"><svg><use href="./icons.svg#mail"/></svg><span>输入邀请码</span></button>
  </div>
  <nav aria-label="相册和手势">
   <button id="music" class="circle" title="播放配乐" aria-label="播放配乐" aria-pressed="false"><svg><use href="./icons.svg#music"/></svg></button>
@@ -106,7 +106,7 @@
  </div>
  <div id="grid"></div>
  <div class="albumBottom">
-  <nav><button id="collect"><svg><use href="./icons.svg#mail"/></svg>我的回信</button><button hidden id="personalize"><svg><use href="./icons.svg#edit"/></svg>藏封信</button></nav>
+  <nav><button id="collect"><svg><use href="./icons.svg#mail"/></svg>输入邀请码</button><button hidden id="personalize"><svg><use href="./icons.svg#edit"/></svg>藏封信</button></nav>
   <label for="samples"><input type="checkbox" id="samples" checked>显示示例</label>
  </div>
 </dialog>
@@ -168,26 +168,55 @@
 <div class="row" id="colors"><button aria-label="墨蓝" data-ink="#202333" class="on"></button><button aria-label="莓红" data-ink="#bf3e5e"></button><button aria-label="海蓝" data-ink="#2662a9"></button><button aria-label="白色" data-ink="#ffffff"></button><button id="undo">撤销</button><button id="redo">重做</button></div>
 <div id="handtools" class="row"><button id="big">放大手写</button><button id="scan">导入手写图片</button></div>
 <div id="nameRow" class="row"><label for="author">署名</label><input type="text" id="author" maxlength="18" autocomplete="off" placeholder="你的名字（选填）"></div>
-<small id="local">只在本页制作，不会上传。</small>
-<button id="commit" class="primary" disabled>做好拍立得</button></div></div>
+<small id="local">点击寄给悠悠后，家人会先确认。</small>
+<button id="commit" class="primary" disabled>寄给悠悠</button></div></div>
 <input type="file" hidden id="photoFile" accept="image/*,video/*,.mp4,.mov,.webm"><input type="file" hidden id="writingFile" accept="image/*"></dialog>
 
-<dialog id="trialLetters" class="panel roomPanel" aria-labelledby="trialTitle">
- <button class="close" aria-label="关闭我的回信">×</button>
- <h2 id="trialTitle">我的回信</h2>
- <p class="lead" id="emptyTrial">给悠悠写一句生日快乐，或挑一段喜欢的小视频吧。</p>
- <div id="entries"></div>
- <p>试用版里，只有你能看到自己做的拍立得。刷新或关掉网页前，请先保存。回信不会自动寄出。</p>
- <button class="primary" id="writeTrial">给UU写拍立得</button>
+<dialog id="entrance" class="panel roomPanel" aria-labelledby="welcome">
+ <button class="close" aria-label="关上邀请函">×</button>
+ <div class="seal"><img alt="" src="./peppa-crown-180.png"></div>
+ <h2 id="welcome">来给悠悠过生日啦</h2>
+ <p class="lead">输入家人发来的 <strong>8 位数字</strong>，看亲友祝福，也能寄出自己的拍立得。</p>
+ <form id="inviteForm">
+  <label for="passcode">你的亲友邀请码</label>
+  <input id="passcode" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="0000 0000" aria-describedby="codeHint codeError">
+  <p id="codeHint">可以粘贴整段邀请，换手机也能用原来的码。请勿转发。</p>
+  <p class="problem" id="codeError" role="alert" hidden></p>
+  <button id="enterParty" class="primary" type="submit">进入亲友相册</button>
+ </form>
+ <button id="offlineWrite" class="under">暂时没有码，先离线写一张</button>
+ <small class="trialNote">收件测试中，先用小蛋糕写一句吧。投稿会存到境外的 Netlify 私有信箱，家人确认后受邀亲友可见。</small>
+</dialog>
+<dialog id="myLetters" class="panel roomPanel" aria-labelledby="myTitle">
+ <button class="close" aria-label="关闭我的祝福">×</button>
+ <h2 id="myTitle">我的祝福</h2>
+ <p id="mineInfo" class="lead"></p>
+ <div class="row"><button class="primary" id="writeMore">写一张拍立得</button><button id="checkStatus">刷新</button></div>
+ <button id="pickReply" class="under">寄出以前存好的回信包</button>
+ <input id="replyFile" type="file" accept=".uucard" hidden>
+ <p class="problem" id="mineMessage" role="status" hidden></p>
+ <div id="unsent"></div>
+ <div id="mineItems"></div>
+ <button id="leaveHere" class="under">在这台设备上退出</button>
+ <small id="sessionNote">下次打开会自动进入。换设备时，可以再输原来的邀请码。</small>
 </dialog>
 <dialog id="outbox" class="panel roomPanel" aria-labelledby="sendTitle">
- <button class="close" aria-label="收好回信">×</button>
- <h2 id="sendTitle">回信做好啦</h2>
- <img alt="本次制作的拍立得，长按可保存" id="mailCover">
- <p class="lead">只在这次打开时可见，尚未寄给家人。</p>
+ <button class="close" aria-label="收好回执">×</button>
+ <h2 id="sendTitle">正在寄往悠悠的信箱</h2>
+ <img alt="本次寄送的拍立得，长按可保存" id="mailCover">
+ <p id="sendState" class="lead" role="status"></p>
+ <progress id="sendProgress" max="100" value="0" aria-label="寄送进度"></progress>
  <p id="sendDetails"></p>
- <div class="row"><button id="savePrint">保存图片</button><button id="savePack">保存回信包</button></div>
- <button class="primary" id="receiptOk">回到蛋糕旁</button>
+ <button class="primary" id="sendAgain" hidden>继续寄出</button>
+ <button id="pauseUpload" hidden>暂停寄送</button>
+ <button class="primary" id="receiptOk" hidden>回到生日派对</button>
+ <button id="savePack" class="under">保存回信包</button>
+ <button id="savePrint" class="under">保存图片</button>
+ <small class="here" hidden>本机演示 · 只有这台 Mac 的收件箱能收到</small>
 </dialog>
-
-<script type="module" src="./app-6L7T4D3Q.js"></script></body></html>
+<dialog id="confirmGuest" class="panel roomPanel" aria-labelledby="confirmTitle">
+ <h2 id="confirmTitle">要撤回这张祝福吗？</h2>
+ <p id="confirmBody" class="lead"></p>
+ <div class="row"><button id="cancelChoice">取消</button><button id="yesChoice" class="primary">确认</button></div>
+</dialog>
+<script type="module" src="./app-4BRJ3L3L.js"></script></body></html>
