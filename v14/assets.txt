@@ -1,0 +1,25 @@
+Iris birthday sky · public preview
+
+MediaPipe Tasks Vision 0.10.21 and Hand Landmarker float16 v1
+https://github.com/google-ai-edge/mediapipe
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+hand.task SHA-256 fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1
+See vendor/mediapipe-LICENSE.txt. Runtime and weights are served locally by this site.
+
+Three.js 0.180.0, GLTFLoader and BufferGeometryUtils
+https://threejs.org/
+See vendor/three-LICENSE.txt. Imports adapted for the site and code bundled.
+
+Chewy from Google Fonts
+https://github.com/google/fonts/tree/main/apache/chewy
+See vendor/chewy-LICENSE.txt.
+
+Example photos from Unsplash
+https://unsplash.com/license
+https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba
+https://images.unsplash.com/photo-1475274047050-1d0c0975c63e
+https://images.unsplash.com/photo-1507525428034-b723cf961d3e
+https://images.unsplash.com/photo-1490750967868-88aa4486c946
+https://images.unsplash.com/photo-1467810563316-b5476525c0f9
+https://images.unsplash.com/photo-1488477181946-6428a0291777
+https://images.unsplash.com/photo-1496062031456-07b8f162a322

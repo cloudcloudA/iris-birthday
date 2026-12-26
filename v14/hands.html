@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: ; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="description" content="1 月 10 日，一起点亮悠悠的生日星空。打开蛋糕，给 Iris 写一张拍立得。">
+<title>Iris 的生日派对 · 手势复测 · V08</title>
+<link rel="icon" type="image/png" href="peppa-crown-32.png?v=2">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef8ff;color:#234162;font:15px/1.48 "Yuanti SC","PingFang SC",system-ui,sans-serif}
+main{width:min(815px,100%);margin:auto;padding:22px 18px 32px}
+h1{font-size:24px;line-height:1.25;margin:0 0 8px;font-weight:800;color:#234573}
+header{display:flex;align-items:center;gap:14px}header img{width:58px;height:58px}
+p{margin:0}header p,small{font-size:13px;color:#516987}
+form{background:#fff;border:1px solid #deebf9;border-radius:20px;margin:16px 0 11px;overflow:hidden}
+section{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:10px 15px;border-bottom:1px solid #e8eff6}
+section:last-child{border:0}b,small{display:block}b{font-weight:680;font-size:15px}
+i{padding-right:9px;color:#c14467;font-style:normal;font-variant-numeric:tabular-nums}
+section[data-result="通过"]{background:#f0fff6}section[data-result="误触"],section[data-result="没反应"]{background:#fff4e8}
+select,textarea,button{font:inherit;border:1px solid #cbdced;border-radius:11px;padding:8px;color:#284569;background:#fcfdff}select{font-size:14px;min-width:104px}
+textarea{width:100%;display:block;font-size:15px;resize:vertical;margin-top:6px;min-height:66px;padding:10px}
+button{color:white;font-weight:650;background:#bd3c68;border:0;border-radius:25px;padding:10px 17px;cursor:pointer}
+footer{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:11px}
+output{font-size:14px;font-weight:650}
+@media(max-width:480px){main{padding:14px 9px 22px}h1{font-size:20px}header img{width:44px;height:44px}
+section{padding:10px;gap:5px}b{font-size:14px}small{font-size:12px}select{min-width:78px;max-width:86px;padding:7px 3px}button{font-size:14px}}
+@media print{body{background:white}button{display:none}main{padding:0}form{margin:5px 0}section{padding:6px 10px}}
+</style>
+<main>
+<header><img src="peppa-crown-180.png" alt=""><div><h1>Iris 的生日派对 · 手势复测 · V08</h1><p>先试 02 的食指停留。打开生日页，开启手势，露出手腕和指尖。除许愿外都用一只手。可先伸出食指、中指和无名指，试试慢慢转动和推近蛋糕。</p></div></header>
+<form>
+<section><div><b><i>01</i>张掌停住，散开蛋糕</b><small>五指张开约 0.3 秒。蛋糕变成星空和拍立得。</small></div></section>
+<section><div><b><i>02</i>只伸食指，跨过一张照片</b><small>经过第一张，在第二张上停约 0.5 秒。只应打开第二张。</small></div></section>
+<section><div><b><i>03</i>大图中握拳</b><small>再单手比耶一秒。大图保持打开，不许愿、不聚回蛋糕。</small></div></section>
+<section><div><b><i>04</i>大图向左挥掌</b><small>半秒内横移约五分之一画面，只翻到下一张。停在左边一秒，不应退出。</small></div></section>
+<section><div><b><i>05</i>大图向右挥掌</b><small>收一下手再向右挥，回到上一张。停在右边也不应退出或许愿。</small></div></section>
+<section><div><b><i>06</i>大图中竖拇指</b><small>保持约 0.4 秒，切换喜欢。放下再做一次可恢复。</small></div></section>
+<section><div><b><i>07</i>大图中张掌停住</b><small>先收手再张开，保持约 0.8 秒，进度满后照片回到星空。</small></div></section>
+<section><div><b><i>08</i>星空中左右挥掌</b><small>先双手比耶，不应许愿。超过 8 张可用单手左挥下一组、右挥上一组。</small></div></section>
+<section><div><b><i>09</i>星空中握拳</b><small>握稳约半秒，蛋糕重新聚合。刚用过食指时保持约 1 秒。</small></div></section>
+<section><div><b><i>10</i>蛋糕前竖拇指</b><small>保持约 0.4 秒，放烟花。</small></div></section>
+<section><div><b><i>11</i>蛋糕前双手一起比耶</b><small>先单手比耶一秒，不许愿。两手分开，同时比耶约 0.7 秒，只触发一次。</small></div></section>
+</form>
+<label for="comments">备注</label>
+<textarea id="comments" placeholder="例如 04 · 向左挥了 3 次，翻了 2 次、误退出 1 次。Safari，标准 0.5 秒。"></textarea>
+<footer><div><output aria-live="polite"></output><small>本页不用摄像头。结果仅留在本机。</small></div><button id="save">下载测试记录</button></footer>
+<script src="hand-list.js"></script>
+</main></html>
